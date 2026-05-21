@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Your Name — Researcher & Student" />
+  <title>Your Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --text: #1a1a1a;
+      --text-muted: #666;
+      --text-light: #999;
+      --border: #e8e4dc;
+      --bg: #faf9f6;
+      --bg-card: #ffffff;
+      --accent: #2a5c8a;
+      --accent-light: #e8f0f8;
+      --tag-bg: #f0ede8;
+      --tag-text: #555;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-name {
+      font-family: 'Lora', serif;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* LAYOUT */
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 160px;
+      gap: 3rem;
+      align-items: start;
+      padding: 4rem 0 3.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-text h1 {
+      font-family: 'Lora', serif;
+      font-size: 2.2rem;
+      font-weight: 500;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    .hero-tagline {
+      font-size: 14.5px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.01em;
+    }
+    .hero-bio {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      max-width: 520px;
+    }
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+    }
+    .hero-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 20px;
+      background: var(--bg-card);
+      transition: all 0.15s;
+    }
+    .hero-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-light);
+    }
+    .hero-photo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--border);
+      background: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lora', serif;
+      font-size: 2.5rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    /* SECTIONS */
+    section { padding: 3rem 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 1.8rem;
+    }
+
+    /* RESEARCH INTERESTS */
+    .interests-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .interest-tag {
+      font-size: 13px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      padding: 5px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    /* EDUCATION */
+    .edu-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .edu-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem;
+      align-items: start;
+    }
+    .edu-degree {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .edu-school {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .edu-year {
+      font-size: 13px;
+      color: var(--text-light);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    /* PUBLICATIONS */
+    .pub-list { display: flex; flex-direction: column; gap: 2rem; }
+    .pub-item {}
+    .pub-title {
+      font-family: 'Lora', serif;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+      line-height: 1.5;
+    }
+    .pub-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .pub-title a:hover { color: var(--accent); }
+    .pub-authors {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+    .pub-venue {
+      font-size: 13px;
+      color: var(--text-light);
+      font-style: italic;
+    }
+    .pub-links {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+    }
+    .pub-link {
+      font-size: 12.5px;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent-light);
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: var(--accent-light);
+      transition: all 0.15s;
+    }
+    .pub-link:hover { background: var(--accent); color: white; }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.3rem 1.4rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .project-card:hover {
+      border-color: #c8d8e8;
+      box-shadow: 0 2px 12px rgba(42,92,138,0.07);
+    }
+    .project-name {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+    .project-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 0.9rem;
+    }
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.8rem;
+    }
+    .project-tag {
+      font-size: 11.5px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .project-links { display: flex; gap: 0.7rem; }
+    .project-links a {
+      font-size: 12.5px;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .project-links a:hover { text-decoration: underline; }
+
+    /* EXPERIENCE */
+    .exp-list { display: flex; flex-direction: column; gap: 2rem; }
+    .exp-item {}
+    .exp-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+    .exp-role {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .exp-period {
+      font-size: 13px;
+      color: var(--text-light);
+      white-space: nowrap;
+    }
+    .exp-org {
+      font-size: 14px;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .exp-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* BLOG */
+    .blog-list { display: flex; flex-direction: column; gap: 0; }
+    .blog-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.15s;
+    }
+    .blog-item:last-child { border-bottom: none; }
+    .blog-item:hover .blog-title { color: var(--accent); }
+    .blog-title {
+      font-size: 14.5px;
+      color: var(--text);
+      transition: color 0.15s;
+    }
+    .blog-date {
+      font-size: 13px;
+      color: var(--text-light);
+      white-space: nowrap;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 2rem;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-light);
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 640px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-photo { width: 100px; height: 100px; font-size: 2rem; order: -1; }
+      .nav-links { gap: 1.2rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-name">Your Name</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#blog">Blog</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero" id="about">
+    <div class="hero-text">
+      <h1>Your Name</h1>
+      <p class="hero-tagline">PhD Candidate · University Name · Department Name</p>
+      <p class="hero-bio">
+        Hi! I'm a researcher working at the intersection of <strong>[Field A]</strong>, <strong>[Field B]</strong>, and <strong>[Field C]</strong>. I'm advised by Prof. Advisor Name at the [Lab Name]. My work focuses on [one-sentence description of your research]. I'm interested in building tools that [impact statement].
+      </p>
+      <div class="hero-links">
+        <a href="mailto:you@university.edu">✉ Email</a>
+        <a href="https://github.com/yourusername" target="_blank">GitHub</a>
+        <a href="https://linkedin.com/in/yourusername" target="_blank">LinkedIn</a>
+        <a href="https://twitter.com/yourusername" target="_blank">Twitter / X</a>
+        <a href="cv.pdf" target="_blank">CV / Resume</a>
+        <a href="https://scholar.google.com" target="_blank">Google Scholar</a>
+      </div>
+    </div>
+    <div class="hero-photo">YN</div>
+  </div>
+
+  <!-- RESEARCH INTERESTS -->
+  <section id="interests">
+    <p class="section-label">Research Interests</p>
+    <div class="interests-list">
+      <span class="interest-tag">Machine Learning</span>
+      <span class="interest-tag">Human-Computer Interaction</span>
+      <span class="interest-tag">Data Visualization</span>
+      <span class="interest-tag">Natural Language Processing</span>
+      <span class="interest-tag">AI Interpretability</span>
+      <span class="interest-tag">Computational Social Science</span>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-label">Education</p>
+    <div class="edu-list">
+      <div class="edu-item">
+        <div>
+          <div class="edu-degree">PhD in Computer Science</div>
+          <div class="edu-school">University Name · Advisor: Prof. Advisor Name</div>
+        </div>
+        <div class="edu-year">2022 – Present</div>
+      </div>
+      <div class="edu-item">
+        <div>
+          <div class="edu-degree">B.S. in Computer Science</div>
+          <div class="edu-school">University Name</div>
+        </div>
+        <div class="edu-year">2018 – 2022</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <p class="section-label">Publications</p>
+    <div class="pub-list">
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="#">Your Paper Title: A Study of Something Interesting and Important</a></div>
+        <div class="pub-authors">Your Name, Co-Author One, Co-Author Two</div>
+        <div class="pub-venue">Conference on Neural Information Processing Systems (NeurIPS), 2024</div>
+        <div class="pub-links">
+          <a class="pub-link" href="#">Paper</a>
+          <a class="pub-link" href="#">Code</a>
+          <a class="pub-link" href="#">Slides</a>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="#">Another Paper Title: Exploring New Methods for Data Analysis</a></div>
+        <div class="pub-authors">Your Name, Co-Author One</div>
+        <div class="pub-venue">ACM CHI Conference on Human Factors in Computing Systems, 2023</div>
+        <div class="pub-links">
+          <a class="pub-link" href="#">Paper</a>
+          <a class="pub-link" href="#">Demo</a>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="#">Workshop Paper: Early Explorations in Your Research Area</a></div>
+        <div class="pub-authors">Your Name, Advisor Name</div>
+        <div class="pub-venue">Workshop at ICML, 2023</div>
+        <div class="pub-links">
+          <a class="pub-link" href="#">Paper</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label">Projects</p>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-name">Project Alpha</div>
+        <div class="project-desc">A short description of this project, what it does, and why it matters. Two or three sentences max.</div>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">PyTorch</span>
+          <span class="project-tag">NLP</span>
+        </div>
+        <div class="project-links">
+          <a href="#">GitHub</a>
+          <a href="#">Demo</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-name">Project Beta</div>
+        <div class="project-desc">A short description of this project, what it does, and why it matters. Two or three sentences max.</div>
+        <div class="project-tags">
+          <span class="project-tag">React</span>
+          <span class="project-tag">D3.js</span>
+          <span class="project-tag">Visualization</span>
+        </div>
+        <div class="project-links">
+          <a href="#">GitHub</a>
+          <a href="#">Live</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-name">Project Gamma</div>
+        <div class="project-desc">A short description of this project, what it does, and why it matters. Two or three sentences max.</div>
+        <div class="project-tags">
+          <span class="project-tag">R</span>
+          <span class="project-tag">Statistics</span>
+        </div>
+        <div class="project-links">
+          <a href="#">GitHub</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-name">Project Delta</div>
+        <div class="project-desc">A short description of this project, what it does, and why it matters. Two or three sentences max.</div>
+        <div class="project-tags">
+          <span class="project-tag">JavaScript</span>
+          <span class="project-tag">ML</span>
+        </div>
+        <div class="project-links">
+          <a href="#">GitHub</a>
+          <a href="#">Paper</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label">Experience</p>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-role">Research Intern</div>
+          <div class="exp-period">Summer 2023</div>
+        </div>
+        <div class="exp-org">Company / Lab Name</div>
+        <div class="exp-desc">Brief description of what you worked on, what you built, and what impact it had. One or two sentences.</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-role">Graduate Research Assistant</div>
+          <div class="exp-period">2022 – Present</div>
+        </div>
+        <div class="exp-org">Lab Name · University Name</div>
+        <div class="exp-desc">Brief description of your research role, the projects you've been involved in, and the lab's focus area.</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-role">Teaching Assistant</div>
+          <div class="exp-period">Spring 2023</div>
+        </div>
+        <div class="exp-org">Course Name · University Name</div>
+        <div class="exp-desc">Assisted with grading, held office hours, and led discussion sections for a class of N students.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section id="blog">
+    <p class="section-label">Blog</p>
+    <div class="blog-list">
+      <a class="blog-item" href="#">
+        <span class="blog-title">What I learned from my first research internship</span>
+        <span class="blog-date">Nov 2024</span>
+      </a>
+      <a class="blog-item" href="#">
+        <span class="blog-title">A beginner's guide to reading research papers</span>
+        <span class="blog-date">Aug 2024</span>
+      </a>
+      <a class="blog-item" href="#">
+        <span class="blog-title">How I prepared for my PhD applications</span>
+        <span class="blog-date">Jan 2024</span>
+      </a>
+      <a class="blog-item" href="#">
+        <span class="blog-title">Reflections on my first year as a PhD student</span>
+        <span class="blog-date">Sep 2023</span>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  © 2025 Your Name · Built with HTML & CSS · Hosted on GitHub Pages
+</footer>
+
+</body>
+</html>
